@@ -7,7 +7,7 @@ WORKDIR /hibiki/cmd/hibiki
 RUN CGO_ENABLED=0 go build -mod=vendor -ldflags="-s -w" -o hibiki
 
 # New stage from scratch
-FROM alpine:3.24.4
+FROM alpine:3.25.0
 LABEL stage="hibiki_binary"
 RUN apk add --no-cache ca-certificates tzdata && adduser -D -u 10001 hibiki
 COPY --from=go_builder /hibiki/cmd/hibiki/hibiki /usr/local/bin/hibiki
