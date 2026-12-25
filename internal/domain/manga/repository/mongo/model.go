@@ -243,7 +243,7 @@ func (m *Mongo) convertSort(sort string) bson.D {
 		sort = "title"
 	}
 
-	if strings.Contains(sort, "start_date") || strings.Contains(sort, "end_date") {
+	if strings.Contains(sort, "start_date") {
 		sort += "_2"
 	}
 

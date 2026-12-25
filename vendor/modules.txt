@@ -291,8 +291,6 @@ github.com/swaggo/http-swagger/v2
 # github.com/swaggo/swag v1.16.6
 ## explicit; go 1.18
 github.com/swaggo/swag
-# github.com/xdg-go/pbkdf2 v1.0.0
-## explicit; go 1.9
 # github.com/xdg-go/scram v1.4.0
 ## explicit; go 1.24
 github.com/xdg-go/scram

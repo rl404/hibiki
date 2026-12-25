@@ -24,6 +24,13 @@ func (s *service) updateUserManga(ctx context.Context, username string) (int, er
 			Offset:   offset,
 		})
 		if err != nil {
+			if code == http.StatusNotFound || code == http.StatusForbidden {
+				// Delete existing data.
+				if code, err := s.userManga.DeleteByUsername(ctx, username); err != nil {
+					return code, stack.Wrap(ctx, err)
+				}
+				return http.StatusOK, nil
+			}
 			return code, stack.Wrap(ctx, err)
 		}
 
@@ -45,7 +52,7 @@ func (s *service) updateUserManga(ctx context.Context, username string) (int, er
 	}
 
 	// Update.
-	if code, err := s.userManga.BatchUpdate(ctx, mangaList); err != nil {
+	if code, err := s.userManga.BatchUpdate(ctx, username, mangaList); err != nil {
 		return code, stack.Wrap(ctx, err)
 	}
 

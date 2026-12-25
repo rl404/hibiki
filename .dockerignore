@@ -1,0 +1,11 @@
+.git
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+cmd/hibiki/hibiki
+.env
+gcp-service-account.json

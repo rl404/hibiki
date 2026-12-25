@@ -155,7 +155,7 @@ func server() error {
 	utils.Info("http server initialized")
 
 	r := httpServer.Router()
-	r.Use(utils.Recoverer)
+	r.Use(utils.HTTPRecoverer)
 	utils.Info("http server middleware initialized")
 
 	// Register ping route.
@@ -173,6 +173,7 @@ func server() error {
 	// Run web server.
 	httpServerChan := httpServer.Run()
 	utils.Info("http server listening at :%s", cfg.HTTP.Port)
+	defer httpServer.Close()
 
 	sigChan := make(chan os.Signal, 1)
 	signal.Notify(sigChan, syscall.SIGHUP, syscall.SIGINT, syscall.SIGTERM, syscall.SIGQUIT)

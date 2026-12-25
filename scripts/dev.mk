@@ -21,7 +21,7 @@ fmt: ## Standarize go coding style for the whole project.
 clean: ## Clean project binary, test, and coverage file.
 	@$(GO) clean ./...
 
-lint: fmt ## Lint go source code.
+lint: ## Lint go source code.
 	@golangci-lint run -D errcheck --timeout 5m
 
 swagger: ## Generate swagger docs.

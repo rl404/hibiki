@@ -1,4 +1,4 @@
-ervices:
+services:
   hibiki-cron-update:
     container_name: hibiki-cron-update
     image: rl404/hibiki:latest

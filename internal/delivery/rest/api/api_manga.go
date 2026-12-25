@@ -83,6 +83,6 @@ func (api *API) handleGetMangaByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	manga, code, err := api.service.GetMangaByID(r.Context(), id)
+	manga, code, err := api.service.GetMangaByID(r.Context(), service.GetMangaByIDRequest{ID: id})
 	utils.ResponseWithJSON(w, code, manga, stack.Wrap(r.Context(), err))
 }

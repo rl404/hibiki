@@ -43,7 +43,7 @@ func (api *API) handleGetMagazines(w http.ResponseWriter, r *http.Request) {
 // @failure 400 {object} utils.Response
 // @failure 404 {object} utils.Response
 // @failure 500 {object} utils.Response
-// @router /magazine/{magazineID} [get]
+// @router /magazines/{magazineID} [get]
 func (api *API) handleGetMagazineByID(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(chi.URLParam(r, "magazineID"), 10, 64)
 	if err != nil {
@@ -51,6 +51,6 @@ func (api *API) handleGetMagazineByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	magazine, code, err := api.service.GetMagazineByID(r.Context(), id)
+	magazine, code, err := api.service.GetMagazineByID(r.Context(), service.GetMagazineByIDRequest{ID: id})
 	utils.ResponseWithJSON(w, code, magazine, stack.Wrap(r.Context(), err))
 }

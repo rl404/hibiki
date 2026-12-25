@@ -174,41 +174,6 @@ info:
   description: Hibiki API.
   title: Hibiki API
 paths:
-  /author/{authorID}:
-    get:
-      parameters:
-      - description: author id
-        in: path
-        name: authorID
-        required: true
-        type: integer
-      produces:
-      - application/json
-      responses:
-        "200":
-          description: OK
-          schema:
-            allOf:
-            - $ref: '#/definitions/utils.Response'
-            - properties:
-                data:
-                  $ref: '#/definitions/service.author'
-              type: object
-        "400":
-          description: Bad Request
-          schema:
-            $ref: '#/definitions/utils.Response'
-        "404":
-          description: Not Found
-          schema:
-            $ref: '#/definitions/utils.Response'
-        "500":
-          description: Internal Server Error
-          schema:
-            $ref: '#/definitions/utils.Response'
-      summary: Get author by id.
-      tags:
-      - Author
   /authors:
     get:
       parameters:
@@ -253,12 +218,12 @@ paths:
       summary: Get author list.
       tags:
       - Author
-  /genre/{genreID}:
+  /authors/{authorID}:
     get:
       parameters:
-      - description: genre id
+      - description: author id
         in: path
-        name: genreID
+        name: authorID
         required: true
         type: integer
       produces:
@@ -271,7 +236,7 @@ paths:
             - $ref: '#/definitions/utils.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/service.genre'
+                  $ref: '#/definitions/service.author'
               type: object
         "400":
           description: Bad Request
@@ -285,9 +250,9 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/utils.Response'
-      summary: Get genre by id.
+      summary: Get author by id.
       tags:
-      - Genre
+      - Author
   /genres:
     get:
       parameters:
@@ -332,12 +297,12 @@ paths:
       summary: Get genre list.
       tags:
       - Genre
-  /magazine/{magazineID}:
+  /genres/{genreID}:
     get:
       parameters:
-      - description: magazine id
+      - description: genre id
         in: path
-        name: magazineID
+        name: genreID
         required: true
         type: integer
       produces:
@@ -350,7 +315,7 @@ paths:
             - $ref: '#/definitions/utils.Response'
             - properties:
                 data:
-                  $ref: '#/definitions/service.magazine'
+                  $ref: '#/definitions/service.genre'
               type: object
         "400":
           description: Bad Request
@@ -364,9 +329,9 @@ paths:
           description: Internal Server Error
           schema:
             $ref: '#/definitions/utils.Response'
-      summary: Get magazine by id.
+      summary: Get genre by id.
       tags:
-      - Magazine
+      - Genre
   /magazines:
     get:
       parameters:
@@ -409,6 +374,41 @@ paths:
           schema:
             $ref: '#/definitions/utils.Response'
       summary: Get magazine list.
+      tags:
+      - Magazine
+  /magazines/{magazineID}:
+    get:
+      parameters:
+      - description: magazine id
+        in: path
+        name: magazineID
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/service.magazine'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.Response'
+      summary: Get magazine by id.
       tags:
       - Magazine
   /manga:

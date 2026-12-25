@@ -43,7 +43,7 @@ func (api *API) handleGetAuthors(w http.ResponseWriter, r *http.Request) {
 // @failure 400 {object} utils.Response
 // @failure 404 {object} utils.Response
 // @failure 500 {object} utils.Response
-// @router /author/{authorID} [get]
+// @router /authors/{authorID} [get]
 func (api *API) handleGetAuthorByID(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(chi.URLParam(r, "authorID"), 10, 64)
 	if err != nil {
@@ -51,6 +51,6 @@ func (api *API) handleGetAuthorByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	author, code, err := api.service.GetAuthorByID(r.Context(), id)
+	author, code, err := api.service.GetAuthorByID(r.Context(), service.GetAuthorByIDRequest{ID: id})
 	utils.ResponseWithJSON(w, code, author, stack.Wrap(r.Context(), err))
 }

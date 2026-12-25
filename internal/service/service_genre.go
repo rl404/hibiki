@@ -46,12 +46,22 @@ func (s *service) GetGenres(ctx context.Context, data GetGenresRequest) ([]genre
 	}, http.StatusOK, nil
 }
 
+// GetGenreByIDRequest is get genre by id request model.
+type GetGenreByIDRequest struct {
+	ID int64 `validate:"gt=0"`
+}
+
 // GetGenreByID to get genre by id.
-func (s *service) GetGenreByID(ctx context.Context, id int64) (*genre, int, error) {
-	a, code, err := s.genre.GetByID(ctx, id)
+func (s *service) GetGenreByID(ctx context.Context, data GetGenreByIDRequest) (*genre, int, error) {
+	if err := utils.Validate(&data); err != nil {
+		return nil, http.StatusBadRequest, stack.Wrap(ctx, err)
+	}
+
+	a, code, err := s.genre.GetByID(ctx, data.ID)
 	if err != nil {
 		return nil, code, stack.Wrap(ctx, err)
 	}
+
 	return &genre{
 		ID:   a.ID,
 		Name: a.Name,
