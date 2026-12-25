@@ -36,7 +36,7 @@ func (api *API) Register(r chi.Router, nrApp *newrelic.Application) {
 			RawPath:        true,
 			Error:          true,
 		}))
-		r.Use(utils.Recoverer)
+		r.Use(utils.HTTPRecoverer)
 
 		r.Get("/manga", api.handleGetManga)
 		r.Get("/manga/{mangaID}", api.handleGetMangaByID)

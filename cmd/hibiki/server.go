@@ -155,7 +155,7 @@ func server() error {
 	utils.Info("http server initialized")
 
 	r := httpServer.Router()
-	r.Use(utils.Recoverer)
+	r.Use(utils.HTTPRecoverer)
 	utils.Info("http server middleware initialized")
 
 	// Register ping route.
