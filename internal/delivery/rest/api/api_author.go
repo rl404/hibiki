@@ -51,6 +51,6 @@ func (api *API) handleGetAuthorByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	author, code, err := api.service.GetAuthorByID(r.Context(), id)
+	author, code, err := api.service.GetAuthorByID(r.Context(), service.GetAuthorByIDRequest{ID: id})
 	utils.ResponseWithJSON(w, code, author, stack.Wrap(r.Context(), err))
 }

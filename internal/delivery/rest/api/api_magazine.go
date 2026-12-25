@@ -51,6 +51,6 @@ func (api *API) handleGetMagazineByID(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	magazine, code, err := api.service.GetMagazineByID(r.Context(), id)
+	magazine, code, err := api.service.GetMagazineByID(r.Context(), service.GetMagazineByIDRequest{ID: id})
 	utils.ResponseWithJSON(w, code, magazine, stack.Wrap(r.Context(), err))
 }

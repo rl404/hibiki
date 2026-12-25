@@ -46,12 +46,22 @@ func (s *service) GetMagazines(ctx context.Context, data GetMagazinesRequest) ([
 	}, http.StatusOK, nil
 }
 
+// GetMagazineByIDRequest is get magazine by id request model.
+type GetMagazineByIDRequest struct {
+	ID int64 `validate:"gt=0"`
+}
+
 // GetMagazineByID to get magazine by id.
-func (s *service) GetMagazineByID(ctx context.Context, id int64) (*magazine, int, error) {
-	a, code, err := s.magazine.GetByID(ctx, id)
+func (s *service) GetMagazineByID(ctx context.Context, data GetMagazineByIDRequest) (*magazine, int, error) {
+	if err := utils.Validate(&data); err != nil {
+		return nil, http.StatusBadRequest, stack.Wrap(ctx, err)
+	}
+
+	a, code, err := s.magazine.GetByID(ctx, data.ID)
 	if err != nil {
 		return nil, code, stack.Wrap(ctx, err)
 	}
+
 	return &magazine{
 		ID:   a.ID,
 		Name: a.Name,

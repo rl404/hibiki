@@ -53,12 +53,22 @@ func (s *service) GetAuthors(ctx context.Context, data GetAuthorsRequest) ([]aut
 	}, http.StatusOK, nil
 }
 
+// GetAuthorByIDRequest is get author by id request model.
+type GetAuthorByIDRequest struct {
+	ID int64 `validate:"gt=0"`
+}
+
 // GetAuthorByID to get author by id.
-func (s *service) GetAuthorByID(ctx context.Context, id int64) (*author, int, error) {
-	a, code, err := s.author.GetByID(ctx, id)
+func (s *service) GetAuthorByID(ctx context.Context, data GetAuthorByIDRequest) (*author, int, error) {
+	if err := utils.Validate(&data); err != nil {
+		return nil, http.StatusBadRequest, stack.Wrap(ctx, err)
+	}
+
+	a, code, err := s.author.GetByID(ctx, data.ID)
 	if err != nil {
 		return nil, code, stack.Wrap(ctx, err)
 	}
+
 	return &author{
 		ID:        a.ID,
 		FirstName: a.FirstName,
