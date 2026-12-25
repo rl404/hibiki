@@ -47,7 +47,7 @@ func (s *service) QueueOldFinishedManga(ctx context.Context, limit int) (int, in
 func (s *service) QueueOldNotYetManga(ctx context.Context, limit int) (int, int, error) {
 	var cnt int
 
-	ids, code, err := s.manga.GetOldFinishedIDs(ctx)
+	ids, code, err := s.manga.GetOldNotYetIDs(ctx)
 	if err != nil {
 		return cnt, code, stack.Wrap(ctx, err)
 	}
