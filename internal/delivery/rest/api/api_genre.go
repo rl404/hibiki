@@ -43,7 +43,7 @@ func (api *API) handleGetGenres(w http.ResponseWriter, r *http.Request) {
 // @failure 400 {object} utils.Response
 // @failure 404 {object} utils.Response
 // @failure 500 {object} utils.Response
-// @router /genre/{genreID} [get]
+// @router /genres/{genreID} [get]
 func (api *API) handleGetGenreByID(w http.ResponseWriter, r *http.Request) {
 	id, err := strconv.ParseInt(chi.URLParam(r, "genreID"), 10, 64)
 	if err != nil {
