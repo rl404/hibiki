@@ -61,7 +61,16 @@ func (c *Cache) Update(ctx context.Context, data entity.Manga) (int, error) {
 
 // DeleteByID to delete manga by id.
 func (c *Cache) DeleteByID(ctx context.Context, id int64) (int, error) {
-	return c.repo.DeleteByID(ctx, id)
+	if code, err := c.repo.DeleteByID(ctx, id); err != nil {
+		return code, stack.Wrap(ctx, err)
+	}
+
+	key := utils.GetKey("manga", id)
+	if err := c.cacher.Delete(ctx, key); err != nil {
+		return http.StatusInternalServerError, stack.Wrap(ctx, err, errors.ErrInternalCache)
+	}
+
+	return http.StatusOK, nil
 }
 
 // IsOld to check if old.
