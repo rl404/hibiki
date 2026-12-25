@@ -1,7 +1,7 @@
 services:
   hibiki-lint:
     container_name: hibiki-lint
-    image: golangci/golangci-lint:v2.15.0
+    image: golangci/golangci-lint:v2.16.0
     working_dir: /hibiki
     command: make lint
     environment:
