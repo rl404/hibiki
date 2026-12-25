@@ -51,3 +51,8 @@ func (c *Cache) DeleteNotInList(ctx context.Context, username string, ids []int6
 func (c *Cache) BatchUpdate(ctx context.Context, username string, data []entity.UserManga) (int, error) {
 	return c.repo.BatchUpdate(ctx, username, data)
 }
+
+// DeleteByUsername to delete by username.
+func (c *Cache) DeleteByUsername(ctx context.Context, username string) (int, error) {
+	return c.repo.DeleteByUsername(ctx, username)
+}

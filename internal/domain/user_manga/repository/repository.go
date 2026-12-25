@@ -14,4 +14,5 @@ type Repository interface {
 	GetOldUsernames(ctx context.Context) ([]string, int, error)
 	DeleteNotInList(ctx context.Context, username string, ids []int64) (int, error)
 	DeleteByMangaID(ctx context.Context, mangaID int64) (int, error)
+	DeleteByUsername(ctx context.Context, username string) (int, error)
 }
