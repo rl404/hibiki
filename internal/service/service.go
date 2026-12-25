@@ -18,7 +18,7 @@ import (
 // Service contains functions for service.
 type Service interface {
 	GetManga(ctx context.Context, data GetMangaRequest) ([]manga, *pagination, int, error)
-	GetMangaByID(ctx context.Context, id int64) (*manga, int, error)
+	GetMangaByID(ctx context.Context, data GetMangaByIDRequest) (*manga, int, error)
 
 	GetAuthors(ctx context.Context, data GetAuthorsRequest) ([]author, *pagination, int, error)
 	GetAuthorByID(ctx context.Context, id int64) (*author, int, error)

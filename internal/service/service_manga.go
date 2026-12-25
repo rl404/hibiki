@@ -39,22 +39,24 @@ type manga struct {
 	UpdatedAt         time.Time         `json:"updated_at"`
 }
 
+// GetMangaByIDRequest is get mange by id request model.
+type GetMangaByIDRequest struct {
+	ID int64 `validate:"gt=0"`
+}
+
 // GetMangaByID to get manga by id.
-func (s *service) GetMangaByID(ctx context.Context, id int64) (*manga, int, error) {
-	if code, err := s.validateID(ctx, id); err != nil {
+func (s *service) GetMangaByID(ctx context.Context, data GetMangaByIDRequest) (*manga, int, error) {
+	if err := utils.Validate(&data); err != nil {
+		return nil, http.StatusBadRequest, stack.Wrap(ctx, err)
+	}
+
+	if code, err := s.validateID(ctx, data.ID); err != nil {
 		return nil, code, stack.Wrap(ctx, err)
 	}
 
 	// Get manga from db.
-	mangaDB, code, err := s.manga.GetByID(ctx, id)
+	mangaDB, code, err := s.manga.GetByID(ctx, data.ID)
 	if err != nil {
-		if code == http.StatusNotFound {
-			// Queue to parse.
-			if err := s.publisher.PublishParseManga(ctx, id); err != nil {
-				return nil, http.StatusInternalServerError, stack.Wrap(ctx, err)
-			}
-			return nil, http.StatusAccepted, nil
-		}
 		return nil, code, stack.Wrap(ctx, err)
 	}
 
@@ -64,17 +66,12 @@ func (s *service) GetMangaByID(ctx context.Context, id int64) (*manga, int, erro
 }
 
 func (s *service) validateID(ctx context.Context, id int64) (int, error) {
-	if id <= 0 {
-		return http.StatusBadRequest, stack.Wrap(ctx, errors.ErrInvalidID)
-	}
-
 	if _, code, err := s.emptyID.Get(ctx, id); err != nil {
 		if code == http.StatusNotFound {
 			return http.StatusOK, nil
 		}
 		return code, stack.Wrap(ctx, err)
 	}
-
 	return http.StatusNotFound, stack.Wrap(ctx, errors.ErrMangaNotFound)
 }
 
