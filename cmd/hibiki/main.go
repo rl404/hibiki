@@ -1,6 +1,8 @@
 package main
 
 import (
+	"os"
+
 	_ "github.com/rl404/hibiki/docs"
 	"github.com/rl404/hibiki/internal/utils"
 	"github.com/spf13/cobra"
@@ -56,6 +58,7 @@ func main() {
 	cmd.AddCommand(&cronCmd)
 
 	if err := cmd.Execute(); err != nil {
-		utils.Fatal(err.Error())
+		utils.Error(err.Error())
+		os.Exit(1)
 	}
 }
