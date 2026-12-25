@@ -103,8 +103,12 @@ func (m *Mongo) DeleteNotInList(ctx context.Context, username string, ids []int6
 }
 
 // BatchUpdate to batch update.
-func (m *Mongo) BatchUpdate(ctx context.Context, data []entity.UserManga) (int, error) {
-	username, ids := data[0].Username, make([]int64, len(data))
+func (m *Mongo) BatchUpdate(ctx context.Context, username string, data []entity.UserManga) (int, error) {
+	if len(data) == 0 {
+		return http.StatusOK, nil
+	}
+
+	ids := make([]int64, len(data))
 	for i, um := range data {
 		ids[i] = um.MangaID
 	}

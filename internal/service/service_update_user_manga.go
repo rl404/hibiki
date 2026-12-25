@@ -45,7 +45,7 @@ func (s *service) updateUserManga(ctx context.Context, username string) (int, er
 	}
 
 	// Update.
-	if code, err := s.userManga.BatchUpdate(ctx, mangaList); err != nil {
+	if code, err := s.userManga.BatchUpdate(ctx, username, mangaList); err != nil {
 		return code, stack.Wrap(ctx, err)
 	}
 
