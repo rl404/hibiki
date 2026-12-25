@@ -174,11 +174,6 @@ func (m *Mongo) GetAll(ctx context.Context, data entity.GetAllRequest) ([]entity
 			"month": bson.M{"$cond": bson.A{bson.M{"$eq": bson.A{"$start_date.month", 0}}, 1, "$start_date.month"}},
 			"day":   bson.M{"$cond": bson.A{bson.M{"$eq": bson.A{"$start_date.day", 0}}, 1, "$start_date.day"}},
 		}},
-		"end_date_2": bson.M{"$dateFromParts": bson.M{
-			"year":  bson.M{"$cond": bson.A{bson.M{"$eq": bson.A{"$end_date.year", 0}}, 1, "$end_date.year"}},
-			"month": bson.M{"$cond": bson.A{bson.M{"$eq": bson.A{"$end_date.month", 0}}, 1, "$end_date.month"}},
-			"day":   bson.M{"$cond": bson.A{bson.M{"$eq": bson.A{"$end_date.day", 0}}, 1, "$end_date.day"}},
-		}},
 		"has_rank":       bson.M{"$eq": bson.A{"$rank", 0}},
 		"has_popularity": bson.M{"$eq": bson.A{"$popularity", 0}},
 	}}}
